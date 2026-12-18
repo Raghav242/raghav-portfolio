@@ -1,4 +1,4 @@
-/* Mobile: stacking eight cards is a lot of scrolling. Swiping horizontally
+/* Mobile: stacking six cards is a lot of scrolling. Swiping horizontally
    keeps the whole set reachable without growing the page, and the next card
    peeks in at the edge so it's obvious there's more. Cards align to the top
    so opening one doesn't stretch its neighbours. */
@@ -573,7 +573,7 @@ html:has(.project-modal[open]) {
   }
 }
 
-/* Four across: eight projects fill exactly two rows, and both rows should sit
+/* Four across: six projects (two featured) fill exactly two rows, and both rows should sit
    on one screen with the heading. */
 @media (min-width: 1100px) {
   .projects {

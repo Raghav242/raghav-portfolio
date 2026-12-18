@@ -12,10 +12,10 @@ export const profile = {
   name: 'Raghavendra Kulkarni',
   shortName: 'Raghavendra',
   initials: 'RK',
-  role: 'Software Engineer',
+  role: 'AI Software Engineer',
   // The hero's fuller version of `role`; the footer keeps the short one.
-  headline: 'Software Engineer · Backend, Full Stack & AI',
-  tagline: 'I build scalable systems and AI-powered products that solve real problems.',
+  headline: 'AI Software Engineer · LLMs, RAG & Distributed Systems',
+  tagline: 'I take LLM-powered products and distributed backends from design to production — built for reliability and measurable impact.',
   location: 'Boston, MA',
   photo: '/profile1.jpg',
   resume: '/Raghavendra-Kulkarni-Resume.pdf',
@@ -58,8 +58,8 @@ export const education = [
   },
   {
     school: 'Visvesvaraya Technological University',
-    degree: 'Bachelor of Engineering, Information Science and Engineering',
-    detail: null,
+    degree: 'Bachelor’s in Information Science and Engineering',
+    detail: 'GPA 8.73/10',
     location: 'Bengaluru, India',
     period: 'Aug 2018 – Jul 2022',
     current: false,
@@ -82,7 +82,7 @@ export const education = [
 export const experience = [
   {
     id: 'dash',
-    role: 'AI Software Engineer — DASH AI Hub',
+    role: 'AI Software Engineer — DASH Lab',
     company: 'Northeastern University',
     initials: 'NU',
     logo: '/logos/northeastern.png',
@@ -93,22 +93,22 @@ export const experience = [
         summary:
           'I build AI tools that take slow, manual academic work off the plates of faculty and students — and make them dependable enough for everyday use.',
         metrics: [
-          { value: '8h → 30m', label: 'Workflow processing time' },
-          { value: '300+', label: 'Active users' },
-          { value: '10+', label: 'Faculty adopted' },
+          { value: '1,000+', label: 'Presentations graded by Lyra' },
+          { value: '8h → 30m', label: 'Grading time with Ava' },
+          { value: '300+', label: 'Students and 10+ faculty' },
         ],
         points: [
-          'Faculty were losing a full working day to evaluation workflows. I helped build Ava, a platform that gets the same work done in under 30 minutes.',
-          'Practicing a conversation is hard without honest feedback. I built Lyra, a voice coaching platform where people practice out loud and get structured feedback.',
+          'Getting honest feedback on a presentation is hard. I led development of Lyra, an AI presentation coach that has graded 1,000+ presentations against a 12-category rubric — from speech, content, and delivery.',
+          'Faculty were losing a full working day to grading. I built Ava, an AI teaching assistant used by 300+ students and 10+ faculty, that grounds its evaluations in the rubric and gets the same work done in under 30 minutes.',
         ],
         story:
-          'The hard part of AI tools isn’t the demo — it’s making them trustworthy. Answers need to stay grounded in the right sources, and slow steps like transcription and voice generation can’t leave someone staring at a spinner. Much of my work is the unglamorous plumbing that keeps these workflows accurate and responsive.',
+          'The hard part of AI tools isn’t the demo — it’s making them trustworthy. Answers need to stay grounded in the right sources, and slow GPU work like voice synthesis can’t hold up someone’s feedback, so I built the queueing that keeps them apart. I also own Lyra’s release pipeline, with promotion gates from development to production.',
       },
     ],
   },
   {
     id: 'vicor',
-    role: 'Software Engineer Intern',
+    role: 'Software Engineer Co-op',
     company: 'Vicor Corporation',
     initials: 'VC',
     logo: '/logos/vicor.svg',
@@ -120,12 +120,12 @@ export const experience = [
           'Engineers were losing time to slow internal tools. I helped make them fast, and made the code behind them safer to change.',
         metrics: [
           { value: '80s → 2s', label: 'Key workflow load time' },
-          { value: '200+', label: 'Engineers who rely on it' },
+          { value: '500+', label: 'Engineers who rely on it' },
           { value: '−50%', label: 'Production regressions' },
         ],
         points: [
-          'A circuit-board workflow engineers depended on took over 80 seconds to load. I rebuilt how its screens fetch and load data — it now opens in about 2 seconds.',
-          'Shipping changes was slow and risky. I automated builds and deployments and added thorough tests, so deploys got 45% faster and regressions fell by half.',
+          'A circuit-board request platform 500+ engineers depend on took over 80 seconds to load. I rebuilt how it fetches attachments — it now opens in about 2 seconds.',
+          'Shipping changes was slow and risky. I automated deployments, added failure alerting, and brought critical services to 95%+ test coverage — releases got 45% faster and regressions fell by half.',
         ],
         story:
           'I also built the services that bring data from the company’s core business systems into one engineering platform, which handles 10,000+ transactions a day. Untangling tightly coupled code along the way made that platform easier — and safer — for the next engineer to work on.',
@@ -134,39 +134,28 @@ export const experience = [
   },
   {
     id: 'cognizant',
-    role: 'Intern → Software Engineer',
+    role: 'Software Engineer',
     company: 'Cognizant Technology Solutions',
     initials: 'CT',
     logo: '/logos/cognizant.png',
     location: 'Bengaluru, India',
-    period: 'Apr 2022 – Aug 2024',
+    period: 'Oct 2022 – Aug 2024',
     positions: [
       {
-        role: 'Software Engineer',
-        period: 'Oct 2022 – Aug 2024',
         summary:
-          'Every new enterprise environment meant days of repetitive, hands-on server setup. I helped automate it, so teams could stand up environments in under an hour and ship more often.',
+          'Every new enterprise environment meant days of repetitive, hands-on server setup. I helped automate it, so teams could stand up environments quickly and ship more often.',
         metrics: [
           { value: '40+ hrs', label: 'Manual setup saved per environment' },
           { value: '500+', label: 'Enterprise tenants onboarded' },
           { value: '3×', label: 'Faster release cadence' },
         ],
         points: [
-          'Environments took days to set up by hand. I automated provisioning and deployment across three cloud providers, bringing spin-up under 45 minutes.',
-          'Releases were infrequent and hard to keep an eye on. I built release pipelines with monitoring built in, which tripled how often we shipped.',
+          'Environments took days to set up by hand. I owned the event-driven services that automate provisioning across three clouds, onboarding 500+ enterprise tenants.',
+          'Releases were infrequent and inconsistent. I standardized deployments for 15+ services and helped build blue-green release pipelines that tripled how often we shipped.',
+          'An aging, high-traffic platform kept timing out. I moved core modules onto a modern stack and fixed the slow queries underneath, cutting page latency 40% for 300,000+ users.',
         ],
         story:
-          'The platform replaced a patchwork of manual server sessions and runbooks with a self-service tool. Beyond the automation, I worked on its web app and APIs, cutting the time its workflows took by 60%.',
-      },
-      {
-        role: 'Software Engineer Intern',
-        period: 'Apr 2022 – Sep 2022',
-        summary:
-          'I moved core parts of an aging, high-traffic platform onto a modern stack and fixed the slow database queries underneath — making pages faster and ending the timeouts users kept hitting.',
-        metrics: [
-          { value: '−40%', label: 'Page latency' },
-          { value: '300K+', label: 'Users freed from timeouts' },
-        ],
+          'The provisioning platform replaced a patchwork of manual server sessions and runbooks with a self-service tool. Beyond the automation, I worked on its web app and APIs, adding caching that cut API latency by 60%.',
       },
     ],
   },
@@ -176,35 +165,39 @@ export const experience = [
  * Cards show `art`, `name`, `blurb` and `stack` up front; `details` sit behind
  * "Explore project". `status: 'in-progress'` adds the badge, and splits the
  * stack into `stack` (in use today) and `planned`. `featured` widens the card
- * to two grid columns — only use it when the count still fills whole rows
- * (with eight projects, none is featured).
+ * to two grid columns — with six projects, featuring the first two fills the
+ * four-column grid in two whole rows.
  *
  * `art` picks a conceptual line illustration from ProjectArt.jsx — none of
  * them are screenshots. Links stay null until a repo or demo is public.
  */
 export const projects = [
   {
-    name: 'AI Teaching Assistant',
-    art: 'tutor',
-    blurb: 'An AI tutor that answers graduate finance students’ questions from their own course material.',
-    stack: ['React', 'Flask', 'Pinecone', 'Claude'],
+    name: 'Daybook',
+    art: 'dashboard',
+    featured: true,
+    blurb:
+      'A multi-user productivity and finance platform that brings tasks, budgets, bills, and groceries into one place — with an AI assistant that answers questions about your own data.',
+    stack: ['Next.js', 'TypeScript', 'FastAPI', 'PostgreSQL'],
     details: {
       problem:
-        'Students needed help outside office hours, but a general chatbot doesn’t know the course — and can easily cross academic-integrity lines.',
+        'Everyday life is spread across a to-do app, a grocery list, a spreadsheet of bills, and a budget — none of which talk to each other.',
       solution:
-        'It searches the course’s own Canvas content and answers from it, with guardrails that keep it within what the course allows.',
+        'Daybook brings them into a single dashboard, with an account for each person who uses it, and a context-aware assistant you can ask questions in plain language.',
       features: [
-        'Answers grounded in the course’s Canvas material',
-        'Guardrails scoped to academic-integrity rules',
-        'Used by 50+ students in a graduate finance course',
+        'Tasks, budgets, bills, and grocery lists in one unified dashboard',
+        'Natural-language AI assistant that answers questions over your own data',
+        'Secure multi-user accounts with each user’s data isolated',
+        'Built and deployed — live to try',
       ],
-      tech: 'React and Flask, with course content indexed in Pinecone and answers from Claude.',
+      tech: 'A Next.js and TypeScript front end over a FastAPI and PostgreSQL backend.',
     },
-    links: { github: null, demo: null },
+    links: { github: null, demo: 'https://daybook-u91p.onrender.com/' },
   },
   {
     name: 'PlanVoyage',
     art: 'route',
+    featured: true,
     blurb: 'A trip planner for discovering destinations and turning them into day-by-day itineraries.',
     stack: ['React', 'Node.js', 'PostgreSQL', 'Docker'],
     details: {
@@ -216,61 +209,46 @@ export const projects = [
         'Shared trips with role-based access',
         'Secure sign-in',
       ],
-      tech: 'React and Node.js on PostgreSQL, containerized with Docker and deployed to AWS through automated pipelines.',
+      tech: 'React and Node.js on PostgreSQL, containerized with Docker and deployed through automated pipelines.',
     },
-    links: { github: null, demo: null },
+    links: { github: null, demo: 'https://planvoyage-phi.vercel.app/' },
   },
   {
-    name: 'Daybook',
-    art: 'dashboard',
-    status: 'in-progress',
-    blurb:
-      'One place to organize your day — tasks, calendars, budgets, meals, and personal information, with AI to help you find what you need.',
-    stack: ['React', 'TypeScript', 'FastAPI', 'PostgreSQL'],
-    planned: ['LangGraph', 'LlamaIndex', 'Qdrant', 'Local LLMs'],
-    details: {
-      problem:
-        'Everyday life is spread across a to-do app, a calendar, a grocery list, a spreadsheet of bills, and a folder of documents — none of which talk to each other.',
-      solution:
-        'Daybook brings them into a single dashboard, with an account for each person who uses it. The foundation is built; the planning and AI layers come next.',
-      featuresLabel: 'Where it stands',
-      features: [
-        'Working today: tasks, a calendar agenda, grocery lists, and bill tracking',
-        'Working today: secure multi-user accounts and a unified dashboard',
-        'Planned: meal planning, budgets, and AI search and Q&A over your own documents',
-      ],
-      tech: 'A React and TypeScript front end over a FastAPI and PostgreSQL backend, tested on both sides. The AI layer is planned around self-hosted models, so personal data stays private.',
-    },
-    links: { github: null, demo: null },
-  },
-  {
-    name: 'BudgetAI',
+    name: 'LedgerFlow AI',
     art: 'score',
-    blurb: 'A budgeting app that explains your spending and sums up your financial health in one score.',
-    stack: ['React', 'FastAPI', 'PostgreSQL', 'LLM'],
-    details: {
-      problem: 'A bank statement shows what you spent — not whether you’re on track.',
-      solution:
-        'BudgetAI turns transactions into plain-language insights and a single 0–100 score you can check at a glance.',
-      features: [
-        'Financial health score built from budget, savings, and spending',
-        'AI-written insights over your own transactions',
-      ],
-      tech: 'A React front end and FastAPI backend on PostgreSQL, with an LLM generating the insights.',
-    },
-    links: { github: null, demo: null },
-  },
-  {
-    name: 'Open-Source LLM Server',
-    art: 'server',
-    blurb: 'Self-service, time-boxed access to open-source LLMs on a shared on-prem GPU server.',
-    stack: ['React', 'Flask', 'Linux'],
+    blurb:
+      'A distributed financial ledger with idempotent payments and real-time anomaly detection on every transaction.',
+    stack: ['Python', 'FastAPI', 'PostgreSQL', 'Redis', 'RabbitMQ', 'Scikit-learn'],
     details: {
       problem:
-        'A GPU server is valuable and easy to monopolize — sharing it fairly needs a way to manage who uses it, and when.',
-      solution: 'People reserve a time slot and receive credentials that expire when it ends.',
-      features: ['Reservable, time-bound credentials', 'Access over a REST API or SSH'],
-      tech: 'A React and Flask app running on a Linux GPU host.',
+        'Under concurrent load, a retried request can charge someone twice — and fraud is easy to miss when nobody is watching each transaction.',
+      solution:
+        'An ACID ledger with idempotent APIs, so a duplicate request never becomes a duplicate payment, plus event-driven anomaly detection that scores every transaction.',
+      features: [
+        'ACID transactions and idempotency keys that prevent duplicate payments under concurrency',
+        'Isolation Forest anomaly detection triggered by ledger events',
+        'Durable RabbitMQ workers with dead-letter recovery',
+      ],
+      tech: 'FastAPI on PostgreSQL, with Redis, RabbitMQ workers, and a Scikit-learn Isolation Forest model.',
+    },
+    links: { github: 'https://github.com/Raghav242/LedgerAI', demo: null },
+  },
+  {
+    name: 'Adaptive RAG for Healthcare',
+    art: 'tutor',
+    blurb: 'A medical question-answering system that grounds every answer in retrieved evidence.',
+    stack: ['Python', 'BM25', 'Sentence Transformers', 'NLP'],
+    details: {
+      problem:
+        'In healthcare, a fluent but unsupported answer is worse than no answer — a general LLM can hallucinate with confidence.',
+      solution:
+        'It retrieves the most relevant medical evidence first, then generates an answer grounded in it, and measures how often that grounding holds.',
+      features: [
+        'Adaptive chunking tuned to the structure of medical text',
+        'Hybrid sparse-dense retrieval with cross-encoder reranking',
+        'Evaluated for retrieval accuracy, hallucination rate, and latency',
+      ],
+      tech: 'Python, combining BM25 and Sentence Transformers embeddings for retrieval, with a cross-encoder reranker ahead of LLM generation.',
     },
     links: { github: null, demo: null },
   },
@@ -307,22 +285,6 @@ export const projects = [
       tech: 'Plain Java in a Model-View-Controller design, with a Swing GUI and JUnit tests that use mock models and controllers.',
     },
     links: { github: 'https://github.com/Raghav242/ImageEditingApp', demo: null },
-  },
-  {
-    name: 'Agentic Workflow Engine',
-    art: 'agents',
-    status: 'in-progress',
-    blurb: 'An orchestration layer where AI agents plan tasks, use tools, and hand off work to each other.',
-    stack: [],
-    planned: ['Python', 'LangGraph', 'Claude', 'FastAPI'],
-    details: {
-      problem: 'Agent demos are easy. Agents that recover from failures — and can be measured — are not.',
-      solution:
-        'An engine focused on the parts demos skip: the agent loop, tool calling, and what happens when things go wrong.',
-      featuresLabel: 'Focus areas',
-      features: ['Agent loop and tool-calling design', 'Retries, failure modes, and evaluation'],
-    },
-    links: { github: null, demo: null },
   },
 ]
 
@@ -368,6 +330,7 @@ export const skills = [
       { name: 'PostgreSQL', slug: 'postgresql', featured: true },
       { name: 'Redis', slug: 'redis', featured: true },
       { name: 'LlamaIndex', slug: null, hex: '7B61FF' },
+      { name: 'vLLM', slug: null, hex: '30A2FF' },
       { name: 'Claude', slug: 'claude' },
       { name: 'Pinecone', slug: null, hex: '1C17FF' },
       { name: 'Whisper', slug: null, hex: '412991' },
@@ -383,6 +346,11 @@ export const skills = [
       { name: 'Kubernetes', slug: 'kubernetes', featured: true },
       { name: 'RabbitMQ', slug: 'rabbitmq', featured: true },
       { name: 'Azure', slug: null, hex: '0078D4' },
+      { name: 'Kafka', slug: 'apachekafka' },
+      { name: 'Celery', slug: 'celery' },
+      { name: 'Terraform', slug: 'terraform' },
+      { name: 'Helm', slug: 'helm' },
+      { name: 'Splunk', slug: null, hex: '65A637' },
       { name: 'Jenkins', slug: 'jenkins' },
       { name: 'GitHub Actions', slug: 'githubactions' },
       { name: 'Grafana', slug: 'grafana' },
