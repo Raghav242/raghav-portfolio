@@ -60,6 +60,12 @@ function JobHeader({ job }) {
       <span className="job__identity">
         <span className="job__company">{job.company}</span>
         <span className="job__role">{job.role}</span>
+        {job.positions[0]?.metrics?.[0] && (
+          <span className="job__outcome">
+            <strong>{job.positions[0].metrics[0].value}</strong>
+            {' '}{job.positions[0].metrics[0].label}
+          </span>
+        )}
       </span>
 
       <span className="job__meta">
@@ -87,8 +93,6 @@ function Position({ position, showHeading }) {
         </h4>
       )}
 
-      <p className="job__summary">{position.summary}</p>
-
       {position.metrics?.length > 0 && (
         <ul className="metrics">
           {position.metrics.map((metric) => (
@@ -99,6 +103,8 @@ function Position({ position, showHeading }) {
           ))}
         </ul>
       )}
+
+      <p className="job__summary">{position.summary}</p>
 
       {position.points?.length > 0 && (
         <ul className="job__points">

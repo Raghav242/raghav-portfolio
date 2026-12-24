@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 940 490"><rect width="940" height="490" rx="20" fill="#182532"/><defs><marker id="arrow" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto"><path d="M1 1l5 3-5 3" fill="none" stroke="#9ab2ca" stroke-width="1.4"/></marker></defs><g fill="none" stroke="#9ab2ca" stroke-width="2.5" marker-end="url(#arrow)"><path d="M470 69v24"/><path d="M470 151v35"/><path d="M172 308v34"/><path d="M470 308v34"/><path d="M768 308v34"/></g><path d="M620 124h32M172 400v22M470 400v22" fill="none" stroke="#9ab2ca" stroke-width="2" stroke-dasharray="6 5"/><g fill="#f0f5f9" font-family="system-ui,sans-serif" text-anchor="middle" dominant-baseline="middle" font-weight="650">
+<rect x="350" y="19" width="240" height="50" rx="10" fill="#263a50" stroke="#779fc8" stroke-width="2"/>
+<text x="470" y="44" font-size="23">REST API</text>
+<rect x="320" y="95" width="300" height="56" rx="10" fill="#263a50" stroke="#779fc8" stroke-width="2"/>
+<text x="470" y="123" font-size="23">Order Service</text>
+<rect x="34" y="189" width="872" height="119" rx="10" fill="#203735" stroke="#6daea7" stroke-width="2"/>
+<text x="470" y="215" font-size="24">Kafka Cluster</text>
+<rect x="55" y="241" width="262" height="48" rx="10" fill="#203735" stroke="#6daea7" stroke-width="2"/>
+<text x="186" y="265" font-size="23">Broker 1</text>
+<rect x="339" y="241" width="262" height="48" rx="10" fill="#203735" stroke="#6daea7" stroke-width="2"/>
+<text x="470" y="265" font-size="23">Broker 2</text>
+<rect x="623" y="241" width="262" height="48" rx="10" fill="#203735" stroke="#6daea7" stroke-width="2"/>
+<text x="754" y="265" font-size="23">Broker 3</text>
+<rect x="34" y="344" width="276" height="56" rx="10" fill="#263a50" stroke="#779fc8" stroke-width="2"/>
+<text x="172" y="372" font-size="23">Payment Service</text>
+<rect x="332" y="344" width="276" height="56" rx="10" fill="#263a50" stroke="#779fc8" stroke-width="2"/>
+<text x="470" y="372" font-size="23">Inventory Service</text>
+<rect x="630" y="344" width="276" height="56" rx="10" fill="#263a50" stroke="#779fc8" stroke-width="2"/>
+<text x="768" y="372" font-size="23">Notification Service</text>
+<rect x="652" y="102" width="214" height="44" rx="10" fill="#26313d" stroke="#8394a7" stroke-width="2" stroke-dasharray="5 4"/>
+<text x="759" y="124" font-size="17">PostgreSQL · planned</text>
+<rect x="65" y="422" width="214" height="44" rx="10" fill="#26313d" stroke="#8394a7" stroke-width="2" stroke-dasharray="5 4"/>
+<text x="172" y="444" font-size="17">PostgreSQL · planned</text>
+<rect x="363" y="422" width="214" height="44" rx="10" fill="#26313d" stroke="#8394a7" stroke-width="2" stroke-dasharray="5 4"/>
+<text x="470" y="444" font-size="17">PostgreSQL · planned</text>
+</g></svg>

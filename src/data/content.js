@@ -35,11 +35,8 @@ export const stats = [
 ]
 
 export const about = {
-  intro: [
-    `Hey, I’m Raghav 👋 I build fast, reliable software — from scalable backend systems to AI-powered products people actually use.`,
-    `I enjoy solving hard engineering problems, whether it’s optimizing a slow API, designing distributed systems, or turning AI models into production-ready applications.`,
-  ],
-  philosophy: `Fast is a feature. Boring technology is underrated. If it isn’t instrumented, it isn’t done.`,
+  intro: "I’m Raghav, a software engineer based in Boston. I’m curious about how things work and enjoy turning messy problems into software that feels simple to use.",
+  approach: "I keep the design simple, measure how it performs, and make it easy to see what’s happening once it’s running.",
   facts: [
     { label: 'Location', value: 'Boston, MA' },
     { label: 'Graduated', value: 'December 2026' },
@@ -164,9 +161,7 @@ export const experience = [
 /**
  * Cards show `art`, `name`, `blurb` and `stack` up front; `details` sit behind
  * "Explore project". `status: 'in-progress'` adds the badge, and splits the
- * stack into `stack` (in use today) and `planned`. `featured` widens the card
- * to two grid columns — with seven projects, featuring only the first fills the
- * four-column grid in two whole rows (and the two-column grid in whole rows too).
+ * stack into `stack` (in use today) and `planned`. A showcase uses a larger visual.
  *
  * `art` picks a conceptual line illustration from ProjectArt.jsx — none of
  * them are screenshots. Links stay null until a repo or demo is public.
@@ -175,9 +170,10 @@ export const projects = [
   {
     name: 'Daybook',
     art: 'dashboard',
-    featured: true,
+    image: { src: "/daybook-dashboard.png", alt: "Daybook dashboard with a weekly calendar, schedule, spending, and meals" },
+    showcase: 'daybook',
     blurb:
-      'A multi-user productivity and finance platform that brings tasks, budgets, bills, and groceries into one place — with an AI assistant that answers questions about your own data.',
+      'One dashboard for tasks, budgets, bills, and groceries, with an AI assistant that answers questions about your data.',
     stack: ['Next.js', 'TypeScript', 'FastAPI', 'PostgreSQL'],
     details: {
       problem:
@@ -197,6 +193,7 @@ export const projects = [
   {
     name: 'PlanVoyage',
     art: 'route',
+    image: { src: '/planvoyage-hero.png', alt: 'PlanVoyage’s blue coastal illustration with palm trees and boats' },
     blurb: 'A trip planner for discovering destinations and turning them into day-by-day itineraries.',
     stack: ['React', 'Node.js', 'PostgreSQL', 'Docker'],
     details: {
@@ -215,9 +212,11 @@ export const projects = [
   {
     name: 'OrderStream',
     art: 'server',
+    image: { src: "/orderstream-architecture.svg", alt: "The REST API calls the Order Service, which publishes to three Kafka brokers. Payment, Inventory, and Notification services consume the events. PostgreSQL is planned." },
+    showcase: 'orderstream',
     status: 'in-progress',
     blurb:
-      'An event-driven order processing system where orders, inventory, payments, and notifications run as independent services talking over Kafka.',
+      'Order processing over Kafka, with a Saga that releases reserved stock when a payment fails.',
     stack: ['Java', 'Spring Boot', 'Apache Kafka', 'Docker'],
     planned: ['PostgreSQL', 'Prometheus', 'Grafana'],
     details: {
@@ -237,7 +236,9 @@ export const projects = [
   },
   {
     name: 'LedgerFlow AI',
+    showcase: 'ledgerflow',
     art: 'score',
+    image: { src: "/ledgerflow-topology.png", alt: "LedgerFlow topology showing the API instances, databases, queue, and workers" },
     blurb:
       'A distributed financial ledger with idempotent payments and real-time anomaly detection on every transaction.',
     stack: ['Python', 'FastAPI', 'PostgreSQL', 'Redis', 'RabbitMQ', 'Scikit-learn'],
@@ -272,7 +273,7 @@ export const projects = [
       ],
       tech: 'Python, combining BM25 and Sentence Transformers embeddings for retrieval, with a cross-encoder reranker ahead of LLM generation.',
     },
-    links: { github: null, demo: null },
+    links: { github: 'https://github.com/Raghav242/Adaptive-MedRAG', demo: null },
   },
   {
     name: 'Food Calorie Prediction',
@@ -286,7 +287,7 @@ export const projects = [
       features: ['Recognizes 101 food categories', 'Calorie estimates from USDA FoodData'],
       tech: 'An EfficientNetV2-B0 model trained on Food-101 with TensorFlow, paired with the USDA FoodData API.',
     },
-    links: { github: null, demo: null },
+    links: { github: 'https://github.com/Raghav242/food-calorie-prediction-system', demo: null },
   },
   {
     name: 'Image Editing App',

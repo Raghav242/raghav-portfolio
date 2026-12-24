@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import { profile, projects } from '../data/content'
+import { asset } from '../lib/asset'
 import { useCardGlow } from '../hooks/useCardGlow'
 import { ArrowRightIcon, CloseIcon, ExternalLinkIcon, GithubIcon } from './Icons'
 import ProjectArt from './ProjectArt'
@@ -8,6 +9,20 @@ import './Projects.css'
 
 /** Chips shown on a card face; the rest are counted, and listed in the modal. */
 const FACE_CHIPS = 3
+const orderedProjects = [
+  ...projects.filter((project) => project.showcase),
+  ...projects.filter((project) => !project.showcase),
+]
+
+function ProjectVisual({ project }) {
+  if (project.image) {
+    return (
+      <img className="project__screenshot" src={asset(project.image.src)} alt={project.image.alt} loading="lazy" />
+    )
+  }
+
+  return <ProjectArt kind={project.art} />
+}
 
 function ProjectLinks({ project }) {
   return (
@@ -47,13 +62,14 @@ function ProjectCard({ project, index, onOpen }) {
 
   return (
     <article
-      className={`project reveal ${project.featured ? 'project--featured' : ''}`}
+      data-art={project.art}
+      className={`project reveal ${project.showcase ? `project--showcase project--${project.showcase}` : ''}`}
       style={{ '--reveal-delay': `${index * 70}ms` }}
     >
       <span className="project__glow" aria-hidden="true" />
 
-      <div className="project__art">
-        <ProjectArt kind={project.art} />
+      <div className={project.image ? "project__art project__art--image" : "project__art"}>
+        <ProjectVisual project={project} />
       </div>
 
       <div className="project__top">
@@ -119,8 +135,8 @@ function ProjectModal({ project, dialogRef, onClose }) {
             <CloseIcon width="18" height="18" />
           </button>
 
-          <div className="project__art project-modal__art">
-            <ProjectArt kind={project.art} />
+          <div className={project.image ? "project__art project-modal__art project__art--image" : "project__art project-modal__art"}>
+            <ProjectVisual project={project} />
           </div>
 
           <div className="project__top">
@@ -197,7 +213,7 @@ export default function Projects() {
       alt
     >
       <div className="projects" ref={listRef}>
-        {projects.map((project, index) => (
+        {orderedProjects.map((project, index) => (
           <ProjectCard project={project} index={index} onOpen={setActive} key={project.name} />
         ))}
       </div>

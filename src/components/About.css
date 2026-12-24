@@ -16,7 +16,7 @@
   order: 1;
 }
 
-.about__philosophy {
+.about__approach {
   order: 2;
 }
 
@@ -38,22 +38,6 @@
 
 .about__prose p + p {
   margin-top: 12px;
-}
-
-/* The signature line: set apart in the serif, with a hairline rule rather
-   than quote marks, so it reads as a sign-off rather than a pull quote. */
-.about__philosophy {
-  margin: 0;
-  padding-left: 14px;
-  border-left: 2px solid var(--accent);
-}
-
-.about__philosophy p {
-  font-family: var(--font-serif);
-  font-style: italic;
-  font-size: 1.02rem;
-  line-height: 1.55;
-  color: var(--text);
 }
 
 /* Quick facts ------------------------------------------------------------ */
@@ -170,7 +154,7 @@
     gap: 26px;
   }
 
-  .about__philosophy p {
+  .about__approach p {
     font-size: 1.1rem;
   }
 
@@ -251,11 +235,11 @@
     gap: 26px;
   }
 
-  .about__philosophy {
+  .about__approach {
     padding-left: 18px;
   }
 
-  .about__philosophy p {
+  .about__approach p {
     font-size: 1.2rem;
   }
 
@@ -331,5 +315,60 @@
   .about__prose p {
     font-size: 0.92rem;
     line-height: 1.55;
+  }
+}
+
+
+.about__main {
+  display: grid;
+  align-content: start;
+  gap: 24px;
+  padding: clamp(20px, 4vw, 42px);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: linear-gradient(140deg, var(--bg-elevated), var(--bg-subtle));
+}
+.about__main .about__prose p { max-width: 52ch; }
+.about__main .about__approach {
+  margin: 0;
+  padding: 17px 0 0;
+  border: 0;
+  border-top: 1px solid var(--border);
+}
+.about__main .about__approach p { margin: 0; }
+
+.about__approach h3 {
+  margin: 0 0 6px;
+  font-size: 0.78rem;
+  font-weight: 700;
+}
+
+.about__approach p {
+  color: var(--text-secondary);
+  font-size: 0.92rem;
+  line-height: 1.65;
+}
+
+@media (min-width: 1100px) {
+  .about__facts {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    padding: 14px 0;
+  }
+
+  .about__fact {
+    display: grid;
+    align-content: start;
+    justify-content: start;
+    gap: 4px;
+    padding: 0 14px;
+  }
+
+  .about__fact + .about__fact {
+    border-top: 0;
+    border-left: 1px solid var(--border);
+  }
+
+  .about__fact dd {
+    text-align: left;
   }
 }

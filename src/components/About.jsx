@@ -12,16 +12,15 @@ export default function About() {
       alt
     >
       <div className="about">
-        <div className="about__main">
-          <div className="about__prose reveal">
-            {about.intro.map((paragraph, index) => (
-              <p key={index}>{paragraph}</p>
-            ))}
+        <div className="about__main reveal">
+          <div className="about__prose">
+            <p>{about.intro}</p>
           </div>
 
-          <blockquote className="about__philosophy reveal" style={{ '--reveal-delay': '60ms' }}>
-            <p>{about.philosophy}</p>
-          </blockquote>
+          <div className="about__approach">
+            <h3>How I work</h3>
+            <p>{about.approach}</p>
+          </div>
         </div>
 
         <aside className="about__side">

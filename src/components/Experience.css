@@ -580,3 +580,31 @@
     padding-top: 12px;
   }
 }
+
+.job__outcome {
+  display: block;
+  margin-top: 4px;
+  color: var(--text);
+  font-size: 0.78rem;
+  line-height: 1.35;
+}
+
+.job__outcome strong {
+  font-variant-numeric: tabular-nums;
+}
+
+
+#experience { --impact-tint: #586e61; }
+[data-theme='dark'] #experience { --impact-tint: #a1bba9; }
+#experience .job__outcome { color: var(--impact-tint); }
+#experience .metric {
+  border: 1px solid color-mix(in srgb, var(--impact-tint) 28%, var(--border));
+  background: color-mix(in srgb, var(--impact-tint) 13%, var(--bg-elevated));
+}
+#experience .metric:first-child { border-top: 2px solid var(--impact-tint); }
+#experience .metric__value {
+  font-family: var(--font-serif);
+  font-size: clamp(1.35rem, 2.2vw, 2rem);
+  font-variant-numeric: lining-nums tabular-nums;
+}
+#experience .job__summary { margin-top: 14px; }
