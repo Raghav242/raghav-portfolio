@@ -284,34 +284,6 @@
   color: var(--accent);
 }
 
-/* Clipped to a preview when closed, never hidden outright. */
-.job__panel {
-  position: relative;
-  overflow: hidden;
-  transition: max-height 0.4s var(--ease);
-}
-
-/* Fade over the clipped edge. A pseudo-element rather than a mask so the
-   fade itself can transition away as the card opens. */
-.job__panel::after {
-  content: '';
-  position: absolute;
-  inset: auto 0 0 0;
-  height: 44px;
-  background: linear-gradient(to bottom, transparent, var(--bg-elevated) 82%);
-  opacity: 0;
-  pointer-events: none;
-  transition: opacity 0.3s var(--ease);
-}
-
-.job__panel.is-minimized::after {
-  opacity: 1;
-}
-
-.job__panel-inner {
-  min-height: 0;
-}
-
 .job__body {
   margin-inline: 14px;
   padding-block: 14px 16px;
@@ -608,3 +580,27 @@
   font-variant-numeric: lining-nums tabular-nums;
 }
 #experience .job__summary { margin-top: 14px; }
+
+@media (max-width: 639px) {
+  .job__trigger {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    column-gap: 10px;
+    row-gap: 6px;
+  }
+
+  .job__trigger .job__meta {
+    grid-column: 2 / -1;
+    order: 0;
+  }
+
+  .job__trigger .job__chevron {
+    grid-column: 3;
+    grid-row: 1;
+    order: 0;
+  }
+
+  #experience .job__body .metrics {
+    margin-top: 0;
+  }
+}

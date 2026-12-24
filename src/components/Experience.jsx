@@ -1,12 +1,9 @@
-import { useEffect, useId, useRef, useState } from 'react'
+import { useId, useRef, useState } from 'react'
 import { experience } from '../data/content'
 import { useMediaQuery } from '../hooks/useMediaQuery'
 import { asset } from '../lib/asset'
 import Section from './Section'
 import './Experience.css'
-
-/** Height of the always-visible slice of the description on mobile, in px. */
-const PREVIEW_HEIGHT = 72
 
 function ChevronIcon() {
   return (
@@ -216,28 +213,8 @@ function SplitLayout({ activeId, onSelect }) {
   )
 }
 
-/** Mobile: accordion. Closing minimizes the detail to a faded preview. */
+/** Mobile: accordion with the role outcome visible in each header. */
 function AccordionCard({ job, isOpen, onToggle }) {
-  const innerRef = useRef(null)
-  const [fullHeight, setFullHeight] = useState(null)
-
-  // Measure so the open state animates to an exact height rather than a
-  // guessed max-height ceiling.
-  useEffect(() => {
-    const el = innerRef.current
-    if (!el || typeof ResizeObserver === 'undefined') return
-
-    const observer = new ResizeObserver(() => setFullHeight(el.scrollHeight))
-    observer.observe(el)
-    return () => observer.disconnect()
-  }, [])
-
-  const maxHeight = isOpen
-    ? fullHeight === null
-      ? 'none'
-      : `${fullHeight}px`
-    : `${PREVIEW_HEIGHT}px`
-
   return (
     <article className={`job ${isOpen ? 'is-open' : ''}`}>
       <h3 className="job__heading">
@@ -255,16 +232,12 @@ function AccordionCard({ job, isOpen, onToggle }) {
         </button>
       </h3>
 
-      <div
-        className={`job__panel ${isOpen ? '' : 'is-minimized'}`}
-        id={`panel-${job.id}`}
-        style={{ maxHeight }}
-      >
-        <div className="job__panel-inner" ref={innerRef}>
+      <div id={`panel-${job.id}`} hidden={!isOpen}>
+        {isOpen && (
           <div className="job__body">
             <JobDetail job={job} />
           </div>
-        </div>
+        )}
       </div>
     </article>
   )

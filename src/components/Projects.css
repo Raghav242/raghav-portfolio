@@ -759,3 +759,15 @@ html:has(.project-modal[open]) {
 .project__art:not(.project__art--image) {
   background-color: color-mix(in srgb, var(--card-accent) 16%, var(--bg-subtle));
 }
+
+@media (max-width: 719px) {
+  .projects {
+    align-items: stretch;
+  }
+
+  .project .project__art,
+  .project.project--showcase .project__art {
+    height: clamp(120px, 38vw, 160px);
+    flex: none;
+  }
+}
