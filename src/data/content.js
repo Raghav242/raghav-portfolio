@@ -42,7 +42,7 @@ export const about = {
   philosophy: `Fast is a feature. Boring technology is underrated. If it isn’t instrumented, it isn’t done.`,
   facts: [
     { label: 'Location', value: 'Boston, MA' },
-    { label: 'Graduating', value: 'December 2026' },
+    { label: 'Graduated', value: 'December 2026' },
     { label: 'Status', value: 'Open to full-time roles' },
   ],
 }
@@ -51,10 +51,10 @@ export const education = [
   {
     school: 'Northeastern University',
     degree: 'Master of Science in Computer Science',
-    detail: 'GPA 3.86',
+    detail: 'GPA 3.88',
     location: 'Boston, MA',
     period: 'Aug 2024 – Dec 2026',
-    current: true,
+    current: false,
   },
   {
     school: 'Visvesvaraya Technological University',
@@ -87,7 +87,7 @@ export const experience = [
     initials: 'NU',
     logo: '/logos/northeastern.png',
     location: 'Boston, MA',
-    period: 'Sep 2025 – Dec 2025 · Sep 2026 – Present',
+    period: 'Sep 2025 – Dec 2025 · Sep 2026 – Dec 2026',
     positions: [
       {
         summary:
@@ -165,8 +165,8 @@ export const experience = [
  * Cards show `art`, `name`, `blurb` and `stack` up front; `details` sit behind
  * "Explore project". `status: 'in-progress'` adds the badge, and splits the
  * stack into `stack` (in use today) and `planned`. `featured` widens the card
- * to two grid columns — with six projects, featuring the first two fills the
- * four-column grid in two whole rows.
+ * to two grid columns — with seven projects, featuring only the first fills the
+ * four-column grid in two whole rows (and the two-column grid in whole rows too).
  *
  * `art` picks a conceptual line illustration from ProjectArt.jsx — none of
  * them are screenshots. Links stay null until a repo or demo is public.
@@ -197,7 +197,6 @@ export const projects = [
   {
     name: 'PlanVoyage',
     art: 'route',
-    featured: true,
     blurb: 'A trip planner for discovering destinations and turning them into day-by-day itineraries.',
     stack: ['React', 'Node.js', 'PostgreSQL', 'Docker'],
     details: {
@@ -212,6 +211,29 @@ export const projects = [
       tech: 'React and Node.js on PostgreSQL, containerized with Docker and deployed through automated pipelines.',
     },
     links: { github: null, demo: 'https://planvoyage-phi.vercel.app/' },
+  },
+  {
+    name: 'OrderStream',
+    art: 'server',
+    status: 'in-progress',
+    blurb:
+      'An event-driven order processing system where orders, inventory, payments, and notifications run as independent services talking over Kafka.',
+    stack: ['Java', 'Spring Boot', 'Apache Kafka', 'Docker'],
+    planned: ['PostgreSQL', 'Prometheus', 'Grafana'],
+    details: {
+      problem:
+        'An order touches inventory, payment, and notifications — and coordinating them with distributed database transactions is fragile and hard to scale.',
+      solution:
+        'Each step runs as its own service and reacts to events, with a Saga workflow that keeps everything eventually consistent: a failed payment releases the reserved stock.',
+      features: [
+        'Saga workflow with compensating actions, such as releasing inventory when a payment fails',
+        'Transactional outbox, so a saved order and its published event never drift apart',
+        'At-least-once delivery with idempotent consumers, bounded retries, and dead-letter topics',
+        'Topics partitioned by order ID across replicated brokers for ordering and horizontal scale',
+      ],
+      tech: 'Java 17 and Spring Boot with Spring Kafka on Apache Kafka (KRaft), run locally with Docker Compose; PostgreSQL per service and Prometheus/Grafana monitoring are planned.',
+    },
+    links: { github: 'https://github.com/Raghav242/OrderStream', demo: null },
   },
   {
     name: 'LedgerFlow AI',
